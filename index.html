@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pepsi — Rompe Lo Ordinario</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,300;0,400;0,700;0,900;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background-color: #05080F !important;
+  background: #05080F !important;
+  color: #F0EEE8 !important;
+  font-family: 'Barlow Condensed', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+:root {
+  --bg:      #05080F;
+  --bg2:     #090D1A;
+  --blue:    #0057B8;
+  --blue-l:  #007FFF;
+  --red:     #E8192C;
+  --white:   #F0EEE8;
+  --dim:     rgba(240,238,232,0.45);
+  --border:  rgba(0,127,255,0.12);
+}
+nav {
+  position:fixed; top:0; width:100%; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 56px;
+  background-color:rgba(5,8,15,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.logo { font-family:'Anton',sans-serif; font-size:1.9rem; letter-spacing:5px; color:var(--blue-l); text-shadow:0 0 30px rgba(0,127,255,0.4); }
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a { color:var(--dim); text-decoration:none; font-size:.8rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; transition:color .25s; }
+.nav-links a:hover { color:var(--white); }
+
+#hero {
+background-color:var(–bg);
+min-height:100vh;
+display:flex; flex-direction:column; align-items:center; justify-content:center;
+text-align:center; padding:140px 40px 80px; position:relative; overflow:hidden;
+}
+#hero::before {
+content:’’; position:absolute; top:10%; left:50%; transform:translateX(-50%);
+width:700px; height:400px;
+background:radial-gradient(ellipse,rgba(0,87,184,0.28) 0%,transparent 70%);
+pointer-events:none;
+}
+#hero::after {
+content:’’; position:absolute; bottom:5%; left:20%;
+width:400px; height:300px;
+background:radial-gradient(ellipse,rgba(232,25,44,0.18) 0%,transparent 70%);
+pointer-events:none;
+}
+.hero-eyebrow { font-family:‘Space Mono’,monospace; font-size:.68rem; letter-spacing:5px; color:var(–blue-l); text-transform:uppercase; margin-bottom:28px; position:relative; z-index:1; }
+.hero-title { font-family:‘Anton’,sans-serif; font-size:clamp(3.8rem,10vw,9rem); line-height:.9; letter-spacing:-1px; position:relative; z-index:1; margin-bottom:32px; }
+.hero-title .t1 { display:block; color:var(–white); }
+.hero-title .t2 { display:block; color:var(–blue-l); text-shadow:0 0 60px rgba(0,127,255,0.5); animation:flicker 5s ease-in-out infinite; }
+.hero-title .t3 { display:block; color:var(–red); }
+@keyframes flicker { 0%,94%,100%{opacity:1} 95%{opacity:.7} 97%{opacity:1} 98%{opacity:.5} }
+.hero-sub { font-size:1.25rem; font-weight:300; color:var(–dim); max-width:560px; line-height:1.75; margin-bottom:52px; position:relative; z-index:1; }
+.hero-sub strong { color:var(–white); font-weight:700; }
+.cta-row { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; position:relative; z-index:1; }
+.btn { font-family:‘Barlow Condensed’,sans-serif; font-size:1rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; text-decoration:none; padding:15px 38px; display:inline-block; transition:all .3s; cursor:pointer; border:none; }
+.btn-blue { background-color:var(–blue); color:#fff; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); }
+.btn-blue:hover { background-color:var(–blue-l); }
+.btn-outline { background-color:transparent; color:var(–dim); border:1px solid rgba(240,238,232,0.15); }
+.btn-outline:hover { color:var(–white); border-color:rgba(240,238,232,0.4); }
+.scroll-hint { position:absolute; bottom:32px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; z-index:1; }
+.scroll-hint span { font-size:.6rem; letter-spacing:4px; color:rgba(240,238,232,0.2); text-transform:uppercase; }
+.scroll-line { width:1px; height:44px; background:linear-gradient(to bottom,rgba(0,127,255,0.6),transparent); animation:scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+.divider { background-color:var(–bg2); border-top:1px solid var(–border); border-bottom:1px solid var(–border); padding:28px 56px; display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:20px; overflow:hidden; position:relative; }
+.divider::before { content:’’; position:absolute; top:0; left:-100%; width:50%; height:100%; background:linear-gradient(90deg,transparent,rgba(0,127,255,0.05),transparent); animation:scan 7s linear infinite; }
+@keyframes scan { to{left:200%;} }
+.stat { text-align:center; }
+.stat-n { font-family:‘Anton’,sans-serif; font-size:2.4rem; color:var(–blue-l); }
+.stat-l { font-size:.72rem; letter-spacing:3px; text-transform:uppercase; color:var(–dim); margin-top:2px; }
+
+#razones { background-color:var(–bg); padding:110px 56px; }
+.sec-tag { font-family:‘Space Mono’,monospace; font-size:.68rem; letter-spacing:5px; color:var(–blue-l); text-transform:uppercase; margin-bottom:14px; }
+.sec-tag::before { content:’// ‘; opacity:.4; }
+.sec-title { font-family:‘Anton’,sans-serif; font-size:clamp(2.4rem,5vw,4.5rem); line-height:1; margin-bottom:64px; letter-spacing:-1px; }
+.sec-title .hl { color:var(–blue-l); }
+.sec-title .hlr { color:var(–red); }
+.reasons-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.reason-card { background-color:var(–bg2); padding:40px 34px; position:relative; overflow:hidden; transition:transform .4s cubic-bezier(.16,1,.3,1); }
+.reason-card::after { content:’’; position:absolute; bottom:0; left:0; width:0; height:3px; background:var(–blue-l); transition:width .4s ease; }
+.reason-card:hover { transform:translateY(-5px); }
+.reason-card:hover::after { width:100%; }
+.rc-num { font-family:‘Anton’,sans-serif; font-size:3.5rem; color:rgba(0,127,255,0.06); position:absolute; top:12px; right:20px; }
+.rc-emoji { font-size:2.2rem; margin-bottom:18px; }
+.rc-title { font-family:‘Anton’,sans-serif; font-size:1.4rem; letter-spacing:1px; color:var(–white); margin-bottom:12px; text-transform:uppercase; }
+.rc-text { font-size:1.05rem; font-weight:300; color:var(–dim); line-height:1.75; }
+
+#vs { background-color:var(–bg2); border-top:1px solid var(–border); border-bottom:1px solid var(–border); padding:110px 56px; }
+.vs-grid { display:grid; grid-template-columns:1fr auto 1fr; gap:40px; align-items:start; margin-top:64px; }
+.vs-side { display:flex; flex-direction:column; gap:16px; }
+.vs-header { font-family:‘Anton’,sans-serif; font-size:2rem; letter-spacing:2px; margin-bottom:8px; text-transform:uppercase; }
+.pepsi-h { color:var(–blue-l); }
+.vs-item { background-color:var(–bg); border-left:3px solid; padding:16px 20px; font-size:1rem; font-weight:400; line-height:1.6; color:var(–dim); }
+.vs-item-p { border-color:var(–blue-l); }
+.vs-item-c { border-color:rgba(150,0,0,0.4); color:rgba(240,238,232,0.3); }
+.vs-item-p:hover { color:var(–white); }
+.vs-badge { font-family:‘Anton’,sans-serif; font-size:3.5rem; color:var(–white); text-align:center; align-self:center; text-shadow:0 0 40px rgba(0,127,255,0.3); }
+.vs-verdict { margin-top:56px; text-align:center; font-family:‘Space Mono’,monospace; font-size:.8rem; letter-spacing:3px; color:var(–dim); padding:20px; border:1px solid var(–border); }
+.vs-verdict strong { color:var(–blue-l); }
+
+#humor { background-color:var(–bg); padding:90px 56px; }
+.jokes-row { display:grid; grid-template-columns:repeat(2,1fr); gap:3px; margin-top:56px; }
+.joke-card { background-color:var(–bg2); padding:36px 32px; position:relative; }
+.joke-card::before { content:’”’; font-family:‘Anton’,sans-serif; font-size:6rem; color:rgba(0,127,255,0.07); position:absolute; top:10px; left:20px; line-height:1; }
+.joke-q { font-family:‘Barlow Condensed’,sans-serif; font-size:1.2rem; font-weight:700; color:var(–white); margin-bottom:12px; position:relative; z-index:1; }
+.joke-a { font-size:1rem; font-weight:300; color:var(–dim); line-height:1.7; position:relative; z-index:1; }
+.joke-a .punchline { color:var(–blue-l); font-weight:700; }
+
+#sabores { background-color:var(–bg2); border-top:1px solid var(–border); padding:110px 56px; }
+.flavors-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin-top:64px; }
+.flavor-card { padding:40px 28px; text-align:center; position:relative; overflow:hidden; transition:transform .35s ease; }
+.flavor-card:hover { transform:scale(1.03); }
+.f1 { background:linear-gradient(160deg,#001833,#0057B8); }
+.f2 { background:linear-gradient(160deg,#0a0a0a,#1a1a3e); }
+.f3 { background:linear-gradient(160deg,#001a0a,#003322); }
+.f4 { background:linear-gradient(160deg,#1a0005,#4a0010); }
+.flavor-emoji { font-size:3rem; margin-bottom:20px; display:block; }
+.flavor-name { font-family:‘Anton’,sans-serif; font-size:1.3rem; letter-spacing:2px; color:var(–white); text-transform:uppercase; margin-bottom:8px; }
+.flavor-desc { font-size:.95rem; font-weight:300; color:rgba(240,238,232,0.5); line-height:1.6; }
+
+#manifesto { background-color:var(–bg); padding:120px 56px; text-align:center; position:relative; overflow:hidden; }
+#manifesto::before { content:‘PEPSI’; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:‘Anton’,sans-serif; font-size:22vw; color:rgba(0,87,184,0.04); white-space:nowrap; pointer-events:none; user-select:none; }
+.manifesto-inner { position:relative; z-index:1; }
+.manifesto-title { font-family:‘Anton’,sans-serif; font-size:clamp(2.8rem,7vw,6.5rem); line-height:.92; margin-bottom:36px; letter-spacing:-2px; }
+.manifesto-sub { font-size:1.1rem; font-weight:300; color:var(–dim); max-width:520px; margin:0 auto 52px; line-height:1.8; }
+.manifesto-sub strong { color:var(–white); }
+
+footer { background-color:var(–bg2); border-top:1px solid var(–border); padding:44px 56px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+.footer-logo { font-family:‘Anton’,sans-serif; font-size:1.5rem; letter-spacing:4px; color:var(–blue-l); }
+.footer-copy { font-size:.72rem; letter-spacing:2px; color:rgba(240,238,232,0.18); text-transform:uppercase; }
+
+@media(max-width:860px){
+nav { padding:16px 20px; }
+.nav-links { display:none; }
+#hero { padding:110px 24px 80px; }
+.divider { padding:24px 20px; }
+#razones,#vs,#humor,#sabores,#manifesto { padding:80px 24px; }
+.reasons-grid { grid-template-columns:1fr; }
+.vs-grid { grid-template-columns:1fr; }
+.vs-badge { font-size:2.5rem; }
+.jokes-row { grid-template-columns:1fr; }
+.flavors-grid { grid-template-columns:1fr 1fr; }
+footer { flex-direction:column; text-align:center; }
+}
+</style>
+
+</head>
+<body style="background-color:#05080F;">
+
+<nav>
+  <div class="logo">PEPSI</div>
+  <ul class="nav-links">
+    <li><a href="#razones">Por qué Pepsi</a></li>
+    <li><a href="#vs">Vs. Coca-Cola</a></li>
+    <li><a href="#sabores">Sabores</a></li>
+    <li><a href="#manifesto">Únete</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-eyebrow">Campaña Publicitaria · Rompe Lo Ordinario</div>
+  <h1 class="hero-title">
+    <span class="t1">LA BEBIDA</span>
+    <span class="t2">QUE ELIGIÓ</span>
+    <span class="t3">GANAR.</span>
+  </h1>
+  <p class="hero-sub">
+    No hay nada ordinario en un Pepsi frío. Es <strong>sabor sin disculpas</strong>,
+    actitud sin límites, y la razón por la que la competencia lleva décadas
+    mirando por encima del hombro.
+  </p>
+  <div class="cta-row">
+    <a href="#razones" class="btn btn-blue">Descubre por qué</a>
+    <a href="#vs" class="btn btn-outline">Pepsi vs. Cola ↓</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="stat"><div class="stat-n">125+</div><div class="stat-l">Países donde Pepsi gana</div></div>
+  <div class="stat"><div class="stat-n">86M</div><div class="stat-l">Fans globales</div></div>
+  <div class="stat"><div class="stat-n">#1</div><div class="stat-l">Elección de jóvenes</div></div>
+  <div class="stat"><div class="stat-n">1893</div><div class="stat-l">Año en que empezó a dominar</div></div>
+</div>
+
+<section id="razones">
+  <div class="sec-tag">Por qué Pepsi</div>
+  <h2 class="sec-title">Razones para <span class="hl">amar</span><br>cada <span class="hlr">sorbo</span></h2>
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <div class="rc-num">01</div>
+      <div class="rc-emoji">⚡</div>
+      <div class="rc-title">Sabor más audaz</div>
+      <p class="rc-text">Pepsi tiene un perfil de sabor más dulce, más fresco y con más carácter. Una vez que lo pruebas, lo demás sabe a agua con color.</p>
+    </div>
+    <div class="reason-card">
+      <div class="rc-num">02</div>
+      <div class="rc-emoji">🎵</div>
+      <div class="rc-title">Cultura real</div>
+      <p class="rc-text">Michael Jackson, Beyoncé, Bad Bunny — los más grandes eligieron Pepsi. No es publicidad, es que la gente que define el mundo tiene buen gusto.</p>
+    </div>
+    <div class="reason-card">
+      <div class="rc-num">03</div>
+      <div class="rc-emoji">🧪</div>
+      <div class="rc-title">El Desafío Pepsi</div>
+      <p class="rc-text">En pruebas a ciegas durante décadas, la mayoría prefiere Pepsi. Sin logo, sin marketing — solo sabor. Los números no mienten aunque la competencia quisiera.</p>
+    </div>
+    <div class="reason-card">
+      <div class="rc-num">04</div>
+      <div class="rc-emoji">🌊</div>
+      <div class="rc-title">Carbonatación perfecta</div>
+      <p class="rc-text">Las burbujas de Pepsi están calibradas para realzar el sabor, no para atacar tu nariz. Refrescante de verdad, no un castigo gaseoso.</p>
+    </div>
+    <div class="reason-card">
+      <div class="rc-num">05</div>
+      <div class="rc-emoji">🎨</div>
+      <div class="rc-title">Identidad icónica</div>
+      <p class="rc-text">El azul, rojo y blanco de Pepsi es reconocido en todo el mundo. No hay reunión, cancha ni concierto donde ese logo no diga algo.</p>
+    </div>
+    <div class="reason-card">
+      <div class="rc-num">06</div>
+      <div class="rc-emoji">🚀</div>
+      <div class="rc-title">Siempre evoluciona</div>
+      <p class="rc-text">Pepsi Max, Pepsi Mango, Pepsi Zero Azúcar — la marca no se queda quieta. Aburrirse no está en su vocabulario.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vs">
+  <div class="sec-tag">La verdad incómoda</div>
+  <h2 class="sec-title">Pepsi <span class="hl">vs.</span><br>Coca-<span class="hlr">Cola</span></h2>
+  <div class="vs-grid">
+    <div class="vs-side">
+      <div class="vs-header pepsi-h">🥤 Pepsi</div>
+      <div class="vs-item vs-item-p">Gana en pruebas de sabor a ciegas. Sin trampa, sin trucos.</div>
+      <div class="vs-item vs-item-p">Patrocinó a los artistas más grandes del siglo — los que tú escuchas.</div>
+      <div class="vs-item vs-item-p">Carbonatación suave que refresca en lugar de agredir.</div>
+      <div class="vs-item vs-item-p">Logo rediseñado en 2023 — siempre moderno, siempre relevante.</div>
+      <div class="vs-item vs-item-p">Pepsi Mango existe. Solo con eso ya ganamos.</div>
+    </div>
+    <div class="vs-badge">VS</div>
+    <div class="vs-side">
+      <div class="vs-header" style="color:rgba(200,50,50,0.5);">🔴 Coca-Cola</div>
+      <div class="vs-item vs-item-c">Depende de 130 años de nostalgia porque no puede ganar en sabor.</div>
+      <div class="vs-item vs-item-c">Intentó cambiar su fórmula en 1985 y fue el desastre corporativo del siglo.</div>
+      <div class="vs-item vs-item-c">Sus burbujas son un ataque personal a tu mucosa nasal.</div>
+      <div class="vs-item vs-item-c">Mismo logo desde siempre. No evoluciona, solo le reza al pasado.</div>
+      <div class="vs-item vs-item-c">No tiene Pepsi Mango. Punto final.</div>
+    </div>
+  </div>
+  <div class="vs-verdict">
+    Veredicto oficial — <strong>no imparcial, pero sí honesto</strong> — : Pepsi gana. Y lo seguirá haciendo.
+  </div>
+</section>
+
+<section id="humor">
+  <div class="sec-tag">Cultura Pepsi</div>
+  <h2 class="sec-title">Lo que <span class="hl">todos</span><br>sabemos <span class="hlr">pero</span> nadie dice</h2>
+  <div class="jokes-row">
+    <div class="joke-card">
+      <div class="joke-q">¿Por qué Coca-Cola gasta más en publicidad que Pepsi?</div>
+      <p class="joke-a">Porque cuando el producto no convence solo, hay que convencer al consumidor. <span class="punchline">Pepsi deja que el sabor hable.</span></p>
+    </div>
+    <div class="joke-card">
+      <div class="joke-q">¿Qué pidió Coca-Cola para el Año Nuevo 1985?</div>
+      <p class="joke-a">Ser más como Pepsi. Lo llamaron "New Coke" y duró 79 días antes del mayor ridículo corporativo del siglo. <span class="punchline">La imitación es la forma más sincera de halago.</span></p>
+    </div>
+    <div class="joke-card">
+      <div class="joke-q">¿Cuántos fans de Coca-Cola se necesitan para cambiar un foco?</div>
+      <p class="joke-a">Ninguno. Prefieren quedarse en la oscuridad recordando cómo las cosas eran antes. <span class="punchline">Pepsi prefiere encender la luz.</span></p>
+    </div>
+    <div class="joke-card">
+      <div class="joke-q">¿Cuál es la diferencia entre Pepsi y Coca-Cola en una prueba a ciegas?</div>
+      <p class="joke-a">Que cuando quitas las etiquetas, la gente elige Pepsi. <span class="punchline">Coincidencia… no lo creemos.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="sabores">
+  <div class="sec-tag">El universo Pepsi</div>
+  <h2 class="sec-title">Para cada <span class="hl">momento</span><br>hay un <span class="hlr">Pepsi</span></h2>
+  <div class="flavors-grid">
+    <div class="flavor-card f1">
+      <span class="flavor-emoji">🥤</span>
+      <div class="flavor-name">Pepsi Original</div>
+      <p class="flavor-desc">El clásico. El que empezó todo. Imposible mejorar lo perfecto, pero igual lo intentamos.</p>
+    </div>
+    <div class="flavor-card f2">
+      <span class="flavor-emoji">⚫</span>
+      <div class="flavor-name">Pepsi Max</div>
+      <p class="flavor-desc">Cero azúcar, doble de carácter. Para los que quieren el sabor sin los remordimientos.</p>
+    </div>
+    <div class="flavor-card f3">
+      <span class="flavor-emoji">🥭</span>
+      <div class="flavor-name">Pepsi Mango</div>
+      <p class="flavor-desc">El sabor que hizo que la competencia se mirara al espejo y llorara. Tropical y brutal.</p>
+    </div>
+    <div class="flavor-card f4">
+      <span class="flavor-emoji">🍒</span>
+      <div class="flavor-name">Pepsi Wild Cherry</div>
+      <p class="flavor-desc">Cereza salvaje. El nombre no miente y el sabor tampoco.</p>
+    </div>
+  </div>
+</section>
+
+<section id="manifesto">
+  <div class="manifesto-inner">
+    <div class="sec-tag" style="justify-content:center;display:flex;">Únete</div>
+    <h2 class="manifesto-title">
+      <span style="color:#F0EEE8;">Deja de ser</span><br>
+      <span style="color:#007FFF;">espectador.</span>
+    </h2>
+    <p class="manifesto-sub">
+      Pepsi no es solo una bebida — es una declaración. Cada lata que abres dice
+      <strong>elegí el sabor sobre el hábito.</strong> ¿Estás listo para romper lo ordinario?
+    </p>
+    <div class="cta-row">
+      <a href="#razones" class="btn btn-blue">Ver por qué Pepsi</a>
+      <a href="#vs" class="btn btn-outline">Ver vs. Coca-Cola</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">PEPSI</div>
+  <div class="footer-copy">© 2025 · Rompe Lo Ordinario · Campaña Publicitaria</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+  });
+}, { threshold:0.08 });
+document.querySelectorAll('.reason-card,.flavor-card,.joke-card,.vs-item,.stat').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(24px)';
+  el.style.transition='opacity .6s ease, transform .6s ease';
+  obs.observe(el);
+});
+</script>
+
+</body>
+</html>
